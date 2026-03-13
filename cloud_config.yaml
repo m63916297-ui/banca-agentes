@@ -1,0 +1,26 @@
+# Banking Architecture Advisor
+# Configuration for Cloud Deployment
+
+# app.yaml for Google Cloud Run
+runtime: python39
+
+# Or use Dockerfile for custom runtime
+
+# Google Cloud Build
+# cloudbuild.yaml
+steps:
+  - name: 'python:3.9'
+    entrypoint: 'pip'
+    args: ['install', '-r', 'requirements.txt']
+  - name: 'python:3.9'
+    entrypoint: 'python'
+    args: ['-m', 'streamlit', 'run', 'app.py', '--server.port=8501']
+
+# AWS Elastic Beanstalk
+# .ebextensions/python.config
+# option_settings:
+#   aws:elasticbeanstalk:container:python:
+#     WSGIPath: app:app
+
+# Azure App Service
+# azuredeploy.json configuration
